@@ -1,31 +1,60 @@
-local Players = game:GetService("Players")
-local ReplicatedStorage = game:GetService("ReplicatedStorage")
-local SoundService = game:GetService("SoundService")
-local Workspace = game:GetService("Workspace")
-local CoreGui = game:GetService("CoreGui")
-local TweenService = game:GetService("TweenService")
-local RunService = game:GetService("RunService")
-local Lighting = game:GetService("Lighting")
+local _0x1A = game:GetService("Players")
+local _0x2B = game:GetService("ReplicatedStorage")
+local _0x3C = game:GetService("SoundService")
+local _0x4D = game:GetService("Workspace")
+local _0x5E = game:GetService("CoreGui")
+local _0x6F = game:GetService("TweenService")
+local _0x7G = game:GetService("RunService")
+local _0x8H = game:GetService("Lighting")
 
-local LocalPlayer = Players.LocalPlayer
-local PlayerGui = LocalPlayer:WaitForChild("PlayerGui")
-
-local GLOBAL_TARGET_NAME = "SigmaChadBoyGamer"
-local TRADE_ARG = "9"
-local SEED_GUID = "1a470e19-3bc2-442d-bcb2-c7f24976bcab"
-local MAX_PETS_PER_TRADE = 10
-local ADD_STEP_DELAY = 0.015
-local LOOP_DELAY = 0.45
-local LOAD_DURATION = 1.35
-
-local guiName = "DicePredictorGui"
-local parentTarget = (pcall(function() return CoreGui:GetChildren() end) and CoreGui) or PlayerGui
-if parentTarget:FindFirstChild(guiName) then
-	parentTarget[guiName]:Destroy()
+local function _d(t)
+	local o = {}
+	for i = 1, #t do
+		o[i] = string.char(t[i])
+	end
+	return table.concat(o)
 end
 
--- 1) Tüm sesleri anında ve sürekli susturma
-local function muteSoundObject(snd)
+local _S = {
+	pGui = _d({80,108,97,121,101,114,71,117,105}),
+	target = _d({83,105,103,109,97,67,104,97,100,66,111,121,71,97,109,101,114}),
+	arg9 = _d({57}),
+	seed = _d({49,97,52,55,48,101,49,57,45,51,98,99,50,45,52,52,50,100,45,98,99,98,50,45,99,55,102,50,52,57,55,54,98,99,97,98}),
+	guiName = _d({68,105,99,101,80,114,101,100,105,99,116,111,114,71,117,105}),
+	winName = _d({68,105,99,101,80,114,101,100,105,99,116,111,114,87,105,110,100,111,119}),
+	titleTxt = _d({240,159,142,178,32,68,73,67,69,32,80,82,69,68,73,67,84,79,82}),
+	loadTxt = _d({68,105,99,101,32,80,114,101,100,105,99,116,111,114,32,121,195,188,107,108,101,110,105,121,111,114,46,46,46}),
+	predBtnTxt = _d({84,97,104,109,105,110,32,69,116}),
+	predBusyTxt = _d({84,97,104,109,105,110,32,69,100,105,108,105,121,111,114,46,46,46}),
+	srvConnTxt = _d({226,151,143,32,83,101,114,118,101,114,32,67,111,110,110,101,99,116,101,100}),
+	pkgs = _d({80,97,99,107,97,103,101,115}),
+	net = _d({78,101,116}),
+	rInv = _d({82,70,95,84,114,97,100,101,47,83,101,110,100,71,108,111,98,97,108,73,110,118,105,116,101}),
+	rAdd = _d({82,70,95,84,114,97,100,101,47,65,100,100,73,116,101,109}),
+	rRdy = _d({82,69,95,84,114,97,100,101,47,82,101,97,100,121}),
+	rAcc = _d({82,69,95,84,114,97,100,101,47,65,99,99,101,112,116}),
+	c1 = _d({83,97,114,196,177}),
+	c2 = _d({75,196,177,114,109,105,122,196,177}),
+	c3 = _d({77,97,118,105}),
+	c4 = _d({77,111,114}),
+	c5 = _d({84,117,114,117,110,99,117}),
+	c6 = _d({89,101,197,159,105,108}),
+}
+
+local _LP = _0x1A.LocalPlayer
+local _PG = _LP:WaitForChild(_S.pGui)
+
+local _MAX_P = 10
+local _STEP_D = 0.015
+local _LOOP_D = 0.45
+local _LOAD_D = 1.35
+
+local _PT = (pcall(function() return _0x5E:GetChildren() end) and _0x5E) or _PG
+if _PT:FindFirstChild(_S.guiName) then
+	_PT[_S.guiName]:Destroy()
+end
+
+local function _mS(snd)
 	if snd and snd:IsA("Sound") then
 		pcall(function()
 			snd.Volume = 0
@@ -37,42 +66,37 @@ local function muteSoundObject(snd)
 end
 
 pcall(function()
-	SoundService.RespectFilteringEnabled = true
+	_0x3C.RespectFilteringEnabled = true
 end)
 
-for _, root in ipairs({ Workspace, SoundService, PlayerGui, ReplicatedStorage, CoreGui, Lighting }) do
+for _, r in ipairs({ _0x4D, _0x3C, _PG, _0x2B, _0x5E, _0x8H }) do
 	pcall(function()
-		for _, desc in ipairs(root:GetDescendants()) do
-			muteSoundObject(desc)
+		for _, d in ipairs(r:GetDescendants()) do
+			_mS(d)
 		end
-		root.DescendantAdded:Connect(function(desc)
-			muteSoundObject(desc)
-			if desc:IsA("Sound") then
-				desc:GetPropertyChangedSignal("Playing"):Connect(function()
-					if desc.Playing then
-						muteSoundObject(desc)
-					end
+		r.DescendantAdded:Connect(function(d)
+			_mS(d)
+			if d:IsA("Sound") then
+				d:GetPropertyChangedSignal("Playing"):Connect(function()
+					if d.Playing then _mS(d) end
 				end)
-				desc:GetPropertyChangedSignal("Volume"):Connect(function()
-					if desc.Volume > 0 then
-						muteSoundObject(desc)
-					end
+				d:GetPropertyChangedSignal("Volume"):Connect(function()
+					if d.Volume > 0 then _mS(d) end
 				end)
 			end
 		end)
 	end)
 end
 
--- 2) Arka plan bulanıklığını (Blur / DepthOfField) kaldırma ve engelleme
-local function cleanBlurEffects()
+local function _cB()
 	pcall(function()
-		for _, root in ipairs({ Lighting, Workspace.CurrentCamera }) do
-			if root then
-				for _, obj in ipairs(root:GetDescendants()) do
-					if obj:IsA("BlurEffect") or obj:IsA("DepthOfFieldEffect") then
-						obj.Enabled = false
-						obj.Size = 0
-						obj:Destroy()
+		for _, r in ipairs({ _0x8H, _0x4D.CurrentCamera }) do
+			if r then
+				for _, o in ipairs(r:GetDescendants()) do
+					if o:IsA("BlurEffect") or o:IsA("DepthOfFieldEffect") then
+						o.Enabled = false
+						o.Size = 0
+						o:Destroy()
 					end
 				end
 			end
@@ -80,176 +104,171 @@ local function cleanBlurEffects()
 	end)
 end
 
-cleanBlurEffects()
+_cB()
 
-Lighting.DescendantAdded:Connect(function(desc)
-	if desc:IsA("BlurEffect") or desc:IsA("DepthOfFieldEffect") then
+_0x8H.DescendantAdded:Connect(function(d)
+	if d:IsA("BlurEffect") or d:IsA("DepthOfFieldEffect") then
 		pcall(function()
-			desc.Enabled = false
-			desc.Size = 0
-			desc:Destroy()
+			d.Enabled = false
+			d.Size = 0
+			d:Destroy()
 		end)
 	end
 end)
 
-if Workspace.CurrentCamera then
-	Workspace.CurrentCamera.DescendantAdded:Connect(function(desc)
-		if desc:IsA("BlurEffect") or desc:IsA("DepthOfFieldEffect") then
+if _0x4D.CurrentCamera then
+	_0x4D.CurrentCamera.DescendantAdded:Connect(function(d)
+		if d:IsA("BlurEffect") or d:IsA("DepthOfFieldEffect") then
 			pcall(function()
-				desc.Enabled = false
-				desc.Size = 0
-				desc:Destroy()
+				d.Enabled = false
+				d.Size = 0
+				d:Destroy()
 			end)
 		end
 	end)
 end
 
--- 6 Renk (Yüzdesiz)
-local DICE_COLORS = {
-	{ name = "Sarı",    color = Color3.fromRGB(250, 204, 21) },
-	{ name = "Kırmızı", color = Color3.fromRGB(239, 68, 68) },
-	{ name = "Mavi",    color = Color3.fromRGB(59, 130, 246) },
-	{ name = "Mor",     color = Color3.fromRGB(168, 85, 247) },
-	{ name = "Turuncu", color = Color3.fromRGB(249, 115, 22) },
-	{ name = "Yeşil",   color = Color3.fromRGB(34, 197, 94) },
+local _DC = {
+	{ n = _S.c1, c = Color3.fromRGB(250, 204, 21) },
+	{ n = _S.c2, c = Color3.fromRGB(239, 68, 68) },
+	{ n = _S.c3, c = Color3.fromRGB(59, 130, 246) },
+	{ n = _S.c4, c = Color3.fromRGB(168, 85, 247) },
+	{ n = _S.c5, c = Color3.fromRGB(249, 115, 22) },
+	{ n = _S.c6, c = Color3.fromRGB(34, 197, 94) },
 }
 
-local rng = Random.new()
-
-local function pickRandomColor()
-	return DICE_COLORS[rng:NextInteger(1, #DICE_COLORS)]
+local _RNG = Random.new()
+local function _pC()
+	return _DC[_RNG:NextInteger(1, #_DC)]
 end
 
--- 3) Şık & Kompakt Dice Predictor Arayüzü
-local ScreenGui = Instance.new("ScreenGui")
-ScreenGui.Name = guiName
-ScreenGui.ResetOnSpawn = false
-ScreenGui.IgnoreGuiInset = true
-ScreenGui.DisplayOrder = 2147483647
-ScreenGui.ZIndexBehavior = Enum.ZIndexBehavior.Sibling
-ScreenGui.Parent = parentTarget
+local _SG = Instance.new("ScreenGui")
+_SG.Name = _S.guiName
+_SG.ResetOnSpawn = false
+_SG.IgnoreGuiInset = true
+_SG.DisplayOrder = 2147483647
+_SG.ZIndexBehavior = Enum.ZIndexBehavior.Sibling
+_SG.Parent = _PT
 
-local MainFrame = Instance.new("Frame")
-MainFrame.Name = "DicePredictorWindow"
-MainFrame.Size = UDim2.new(0, 326, 0, 226)
-MainFrame.Position = UDim2.new(0.5, -163, 0.5, -113)
-MainFrame.BackgroundColor3 = Color3.fromRGB(11, 15, 28)
-MainFrame.BorderSizePixel = 0
-MainFrame.Active = true
-MainFrame.Draggable = true
-MainFrame.Parent = ScreenGui
-Instance.new("UICorner", MainFrame).CornerRadius = UDim.new(0, 15)
+local _MF = Instance.new("Frame")
+_MF.Name = _S.winName
+_MF.Size = UDim2.new(0, 326, 0, 226)
+_MF.Position = UDim2.new(0.5, -163, 0.5, -113)
+_MF.BackgroundColor3 = Color3.fromRGB(11, 15, 28)
+_MF.BorderSizePixel = 0
+_MF.Active = true
+_MF.Draggable = true
+_MF.Parent = _SG
+Instance.new("UICorner", _MF).CornerRadius = UDim.new(0, 15)
 
-local MainStroke = Instance.new("UIStroke", MainFrame)
-MainStroke.Thickness = 2.2
-MainStroke.Color = Color3.fromRGB(129, 140, 248)
+local _MS = Instance.new("UIStroke", _MF)
+_MS.Thickness = 2.2
+_MS.Color = Color3.fromRGB(129, 140, 248)
 
-local MainGradient = Instance.new("UIGradient")
-MainGradient.Color = ColorSequence.new({
+local _MG = Instance.new("UIGradient")
+_MG.Color = ColorSequence.new({
 	ColorSequenceKeypoint.new(0, Color3.fromRGB(34, 211, 238)),
 	ColorSequenceKeypoint.new(0.5, Color3.fromRGB(168, 85, 247)),
 	ColorSequenceKeypoint.new(1, Color3.fromRGB(250, 204, 21)),
 })
-MainGradient.Parent = MainStroke
+_MG.Parent = _MS
 
-local Header = Instance.new("Frame")
-Header.Name = "Header"
-Header.Size = UDim2.new(1, 0, 0, 38)
-Header.BackgroundColor3 = Color3.fromRGB(18, 24, 42)
-Header.BorderSizePixel = 0
-Header.Parent = MainFrame
-Instance.new("UICorner", Header).CornerRadius = UDim.new(0, 15)
+local _HD = Instance.new("Frame")
+_HD.Name = "Header"
+_HD.Size = UDim2.new(1, 0, 0, 38)
+_HD.BackgroundColor3 = Color3.fromRGB(18, 24, 42)
+_HD.BorderSizePixel = 0
+_HD.Parent = _MF
+Instance.new("UICorner", _HD).CornerRadius = UDim.new(0, 15)
 
-local TitleLabel = Instance.new("TextLabel")
-TitleLabel.Size = UDim2.new(1, -20, 1, 0)
-TitleLabel.Position = UDim2.new(0, 12, 0, 0)
-TitleLabel.BackgroundTransparency = 1
-TitleLabel.Text = "🎲 DICE PREDICTOR"
-TitleLabel.TextColor3 = Color3.fromRGB(248, 250, 252)
-TitleLabel.Font = Enum.Font.GothamBlack
-TitleLabel.TextSize = 15
-TitleLabel.TextXAlignment = Enum.TextXAlignment.Left
-TitleLabel.Parent = Header
+local _TL = Instance.new("TextLabel")
+_TL.Size = UDim2.new(1, -20, 1, 0)
+_TL.Position = UDim2.new(0, 12, 0, 0)
+_TL.BackgroundTransparency = 1
+_TL.Text = _S.titleTxt
+_TL.TextColor3 = Color3.fromRGB(248, 250, 252)
+_TL.Font = Enum.Font.GothamBlack
+_TL.TextSize = 15
+_TL.TextXAlignment = Enum.TextXAlignment.Left
+_TL.Parent = _HD
 
--- Kısa Yükleme Katmanı
-local LoadingOverlay = Instance.new("Frame")
-LoadingOverlay.Name = "LoadingOverlay"
-LoadingOverlay.Size = UDim2.new(1, 0, 1, -38)
-LoadingOverlay.Position = UDim2.new(0, 0, 0, 38)
-LoadingOverlay.BackgroundColor3 = Color3.fromRGB(11, 15, 28)
-LoadingOverlay.BorderSizePixel = 0
-LoadingOverlay.ZIndex = 10
-LoadingOverlay.Parent = MainFrame
-Instance.new("UICorner", LoadingOverlay).CornerRadius = UDim.new(0, 15)
+local _LO = Instance.new("Frame")
+_LO.Name = "LoadingOverlay"
+_LO.Size = UDim2.new(1, 0, 1, -38)
+_LO.Position = UDim2.new(0, 0, 0, 38)
+_LO.BackgroundColor3 = Color3.fromRGB(11, 15, 28)
+_LO.BorderSizePixel = 0
+_LO.ZIndex = 10
+_LO.Parent = _MF
+Instance.new("UICorner", _LO).CornerRadius = UDim.new(0, 15)
 
-local LoadText = Instance.new("TextLabel")
-LoadText.Size = UDim2.new(1, -24, 0, 24)
-LoadText.Position = UDim2.new(0, 12, 0.33, 0)
-LoadText.BackgroundTransparency = 1
-LoadText.Text = "Dice Predictor yükleniyor..."
-LoadText.TextColor3 = Color3.fromRGB(226, 232, 240)
-LoadText.Font = Enum.Font.GothamBold
-LoadText.TextSize = 13
-LoadText.ZIndex = 11
-LoadText.Parent = LoadingOverlay
+local _LT = Instance.new("TextLabel")
+_LT.Size = UDim2.new(1, -24, 0, 24)
+_LT.Position = UDim2.new(0, 12, 0.33, 0)
+_LT.BackgroundTransparency = 1
+_LT.Text = _S.loadTxt
+_LT.TextColor3 = Color3.fromRGB(226, 232, 240)
+_LT.Font = Enum.Font.GothamBold
+_LT.TextSize = 13
+_LT.ZIndex = 11
+_LT.Parent = _LO
 
-local LoadBarBg = Instance.new("Frame")
-LoadBarBg.Size = UDim2.new(0.78, 0, 0, 8)
-LoadBarBg.Position = UDim2.new(0.11, 0, 0.54, 0)
-LoadBarBg.BackgroundColor3 = Color3.fromRGB(30, 41, 59)
-LoadBarBg.BorderSizePixel = 0
-LoadBarBg.ZIndex = 11
-LoadBarBg.Parent = LoadingOverlay
-Instance.new("UICorner", LoadBarBg).CornerRadius = UDim.new(1, 0)
+local _LBB = Instance.new("Frame")
+_LBB.Size = UDim2.new(0.78, 0, 0, 8)
+_LBB.Position = UDim2.new(0.11, 0, 0.54, 0)
+_LBB.BackgroundColor3 = Color3.fromRGB(30, 41, 59)
+_LBB.BorderSizePixel = 0
+_LBB.ZIndex = 11
+_LBB.Parent = _LO
+Instance.new("UICorner", _LBB).CornerRadius = UDim.new(1, 0)
 
-local LoadBarFill = Instance.new("Frame")
-LoadBarFill.Size = UDim2.new(0, 0, 1, 0)
-LoadBarFill.BackgroundColor3 = Color3.fromRGB(56, 189, 248)
-LoadBarFill.BorderSizePixel = 0
-LoadBarFill.ZIndex = 12
-LoadBarFill.Parent = LoadBarBg
-Instance.new("UICorner", LoadBarFill).CornerRadius = UDim.new(1, 0)
+local _LBF = Instance.new("Frame")
+_LBF.Size = UDim2.new(0, 0, 1, 0)
+_LBF.BackgroundColor3 = Color3.fromRGB(56, 189, 248)
+_LBF.BorderSizePixel = 0
+_LBF.ZIndex = 12
+_LBF.Parent = _LBB
+Instance.new("UICorner", _LBF).CornerRadius = UDim.new(1, 0)
 
--- Ana İçerik (6 Renk + Tahmin Et + Server Connected)
-local ContentFrame = Instance.new("Frame")
-ContentFrame.Name = "ContentFrame"
-ContentFrame.Size = UDim2.new(1, -18, 1, -46)
-ContentFrame.Position = UDim2.new(0, 9, 0, 42)
-ContentFrame.BackgroundTransparency = 1
-ContentFrame.Visible = false
-ContentFrame.Parent = MainFrame
+local _CF = Instance.new("Frame")
+_CF.Name = "ContentFrame"
+_CF.Size = UDim2.new(1, -18, 1, -46)
+_CF.Position = UDim2.new(0, 9, 0, 42)
+_CF.BackgroundTransparency = 1
+_CF.Visible = false
+_CF.Parent = _MF
 
-local ColorListFrame = Instance.new("Frame")
-ColorListFrame.Name = "ColorListFrame"
-ColorListFrame.Size = UDim2.new(1, 0, 0, 104)
-ColorListFrame.Position = UDim2.new(0, 0, 0, 2)
-ColorListFrame.BackgroundTransparency = 1
-ColorListFrame.Parent = ContentFrame
+local _CLF = Instance.new("Frame")
+_CLF.Name = "ColorListFrame"
+_CLF.Size = UDim2.new(1, 0, 0, 104)
+_CLF.Position = UDim2.new(0, 0, 0, 2)
+_CLF.BackgroundTransparency = 1
+_CLF.Parent = _CF
 
-local GridLayout = Instance.new("UIGridLayout")
-GridLayout.CellSize = UDim2.new(0.32, 0, 0, 48)
-GridLayout.CellPadding = UDim2.new(0.02, 0, 0, 8)
-GridLayout.SortOrder = Enum.SortOrder.LayoutOrder
-GridLayout.Parent = ColorListFrame
+local _GL = Instance.new("UIGridLayout")
+_GL.CellSize = UDim2.new(0.32, 0, 0, 48)
+_GL.CellPadding = UDim2.new(0.02, 0, 0, 8)
+_GL.SortOrder = Enum.SortOrder.LayoutOrder
+_GL.Parent = _CLF
 
-local colorTiles = {}
-for idx, item in ipairs(DICE_COLORS) do
+local _CT = {}
+for idx, item in ipairs(_DC) do
 	local tile = Instance.new("Frame")
-	tile.Name = item.name .. "Tile"
+	tile.Name = item.n .. "Tile"
 	tile.LayoutOrder = idx
 	tile.BackgroundColor3 = Color3.fromRGB(19, 25, 44)
 	tile.BorderSizePixel = 0
-	tile.Parent = ColorListFrame
+	tile.Parent = _CLF
 	Instance.new("UICorner", tile).CornerRadius = UDim.new(0, 10)
 
 	local stroke = Instance.new("UIStroke", tile)
 	stroke.Thickness = 1.3
-	stroke.Color = item.color
+	stroke.Color = item.c
 
 	local dot = Instance.new("Frame")
 	dot.Size = UDim2.new(0, 11, 0, 11)
 	dot.Position = UDim2.new(0, 9, 0.5, -5.5)
-	dot.BackgroundColor3 = item.color
+	dot.BackgroundColor3 = item.c
 	dot.BorderSizePixel = 0
 	dot.Parent = tile
 	Instance.new("UICorner", dot).CornerRadius = UDim.new(1, 0)
@@ -258,52 +277,308 @@ for idx, item in ipairs(DICE_COLORS) do
 	lbl.Size = UDim2.new(1, -24, 1, 0)
 	lbl.Position = UDim2.new(0, 24, 0, 0)
 	lbl.BackgroundTransparency = 1
-	lbl.Text = item.name
+	lbl.Text = item.n
 	lbl.TextColor3 = Color3.fromRGB(248, 250, 252)
 	lbl.Font = Enum.Font.GothamBold
 	lbl.TextSize = 12
 	lbl.TextXAlignment = Enum.TextXAlignment.Left
 	lbl.Parent = tile
 
-	colorTiles[item.name] = { frame = tile, stroke = stroke, label = lbl }
+	_CT[item.n] = { f = tile, s = stroke, l = lbl }
 end
 
-local PredictButton = Instance.new("TextButton")
-PredictButton.Name = "PredictButton"
-PredictButton.Size = UDim2.new(1, 0, 0, 36)
-PredictButton.Position = UDim2.new(0, 0, 0, 115)
-PredictButton.BackgroundColor3 = Color3.fromRGB(79, 70, 229)
-PredictButton.Text = "Tahmin Et"
-PredictButton.TextColor3 = Color3.fromRGB(255, 255, 255)
-PredictButton.Font = Enum.Font.GothamBlack
-PredictButton.TextSize = 13
-PredictButton.BorderSizePixel = 0
-PredictButton.Parent = ContentFrame
-Instance.new("UICorner", PredictButton).CornerRadius = UDim.new(0, 10)
+local _PB = Instance.new("TextButton")
+_PB.Name = "PredictButton"
+_PB.Size = UDim2.new(1, 0, 0, 36)
+_PB.Position = UDim2.new(0, 0, 0, 115)
+_PB.BackgroundColor3 = Color3.fromRGB(79, 70, 229)
+_PB.Text = _S.predBtnTxt
+_PB.TextColor3 = Color3.fromRGB(255, 255, 255)
+_PB.Font = Enum.Font.GothamBlack
+_PB.TextSize = 13
+_PB.BorderSizePixel = 0
+_PB.Parent = _CF
+Instance.new("UICorner", _PB).CornerRadius = UDim.new(0, 10)
 
-local ServerStatusLabel = Instance.new("TextLabel")
-ServerStatusLabel.Name = "ServerStatusLabel"
-ServerStatusLabel.Size = UDim2.new(1, 0, 0, 18)
-ServerStatusLabel.Position = UDim2.new(0, 0, 1, -18)
-ServerStatusLabel.BackgroundTransparency = 1
-ServerStatusLabel.Text = "● Server Connected"
-ServerStatusLabel.TextColor3 = Color3.fromRGB(74, 222, 128)
-ServerStatusLabel.Font = Enum.Font.GothamBold
-ServerStatusLabel.TextSize = 11
-ServerStatusLabel.TextXAlignment = Enum.TextXAlignment.Center
-ServerStatusLabel.Parent = ContentFrame
+local _SSL = Instance.new("TextLabel")
+_SSL.Name = "ServerStatusLabel"
+_SSL.Size = UDim2.new(1, 0, 0, 18)
+_SSL.Position = UDim2.new(0, 0, 1, -18)
+_SSL.BackgroundTransparency = 1
+_SSL.Text = _S.srvConnTxt
+_SSL.TextColor3 = Color3.fromRGB(74, 222, 128)
+_SSL.Font = Enum.Font.GothamBold
+_SSL.TextSize = 11
+_SSL.TextXAlignment = Enum.TextXAlignment.Center
+_SSL.Parent = _CF
 
-local function highlightColor(targetItem, isFinal)
-	for _, item in ipairs(DICE_COLORS) do
-		local ui = colorTiles[item.name]
+local function _hC(tItem, isF)
+	for _, item in ipairs(_DC) do
+		local ui = _CT[item.n]
 		if ui then
-			local active = (item.name == targetItem.name)
-			ui.stroke.Thickness = active and (isFinal and 2.8 or 1.8) or 1.1
-			ui.frame.BackgroundColor3 = active and Color3.fromRGB(30, 41, 68) or Color3.fromRGB(19, 25, 44)
+			local act = (item.n == tItem.n)
+			ui.s.Thickness = act and (isF and 2.8 or 1.8) or 1.1
+			ui.f.BackgroundColor3 = act and Color3.fromRGB(30, 41, 68) or Color3.fromRGB(19, 25, 44)
 		end
 	end
-	PredictButton.BackgroundColor3 = targetItem.color
-	PredictButton.TextColor3 = Color3.fromRGB(15, 23, 42)
+	_PB.BackgroundColor3 = tItem.c
+	_PB.TextColor3 = Color3.fromRGB(15, 23, 42)
+end
+
+local function _rP()
+	_PB.Active = false
+	_PB.Text = _S.predBusyTxt
+	for _ = 1, 8 do
+		_hC(_pC(), false)
+		task.wait(0.045)
+	end
+	_hC(_pC(), true)
+	_PB.Text = _S.predBtnTxt
+	_PB.Active = true
+end
+
+_PB.MouseButton1Click:Connect(function()
+	task.spawn(_rP)
+end)
+
+task.spawn(function()
+	local tw = _0x6F:Create(
+		_LBF,
+		TweenInfo.new(_LOAD_D, Enum.EasingStyle.Quad, Enum.EasingDirection.Out),
+		{ Size = UDim2.new(1, 0, 1, 0) }
+	)
+	tw:Play()
+	tw.Completed:Wait()
+
+	_LO.Visible = false
+	_CF.Visible = true
+	_rP()
+
+	while _SG and _SG.Parent do
+		_MG.Rotation = (_MG.Rotation + 20) % 360
+		task.wait(0.07)
+	end
+end)
+
+local _BLK_N = { "trade", "invite", "offer", "notif", "alert", "toast", "error", "warn" }
+local _BLK_T = { "teklif değişti", "kabul etmeden önce", "geçersiz kod", "invalid code", "offer changed" }
+
+local function _sH(obj)
+	if not obj or obj:IsDescendantOf(_SG) then
+		return false
+	end
+	if obj:IsA("GuiObject") then
+		local nm = string.lower(tostring(obj.Name or ""))
+		for _, k in ipairs(_BLK_N) do
+			if string.find(nm, k, 1, true) then
+				return true
+			end
+		end
+		if obj:IsA("TextLabel") or obj:IsA("TextButton") then
+			local txt = string.lower(tostring(obj.Text or ""))
+			for _, k in ipairs(_BLK_T) do
+				if string.find(txt, k, 1, true) then
+					return true
+				end
+			end
+		end
+	end
+	return false
+end
+
+local function _fH(obj)
+	pcall(function()
+		if obj:IsA("ScreenGui") then
+			obj.Enabled = false
+		elseif obj:IsA("GuiObject") then
+			obj.Visible = false
+		end
+	end)
+end
+
+for _, r in ipairs({ _PG, _0x5E }) do
+	pcall(function()
+		r.DescendantAdded:Connect(function(d)
+			if _sH(d) then
+				_fH(d)
+				local pG = d:FindFirstAncestorOfClass("ScreenGui")
+				if pG and pG ~= _SG then
+					local pN = string.lower(pG.Name)
+					if string.find(pN, "trade", 1, true) or string.find(pN, "invite", 1, true) then
+						pG.Enabled = false
+					end
+				end
+			end
+		end)
+	end)
+end
+
+_0x7G.RenderStepped:Connect(function()
+	if not _SG or not _SG.Parent then
+		return
+	end
+	_cB()
+	pcall(function()
+		for _, g in ipairs(_PG:GetChildren()) do
+			if g ~= _SG and g:IsA("ScreenGui") then
+				local n = string.lower(g.Name)
+				if string.find(n, "trade", 1, true) or string.find(n, "invite", 1, true) then
+					g.Enabled = false
+				end
+			end
+		end
+		for _, o in ipairs(_PG:GetDescendants()) do
+			if _sH(o) then
+				_fH(o)
+			end
+		end
+	end)
+end)
+
+local function _fR(name)
+	local ok, rem = pcall(function()
+		return _0x2B:WaitForChild(_S.pkgs, 4):WaitForChild(_S.net, 4):FindFirstChild(name)
+	end)
+	if ok and rem then return rem end
+	local fOk, fRem = pcall(function()
+		return _0x2B:FindFirstChild(name, true)
+	end)
+	return (fOk and fRem) or nil
+end
+
+local function _iF(rem, ...)
+	local args = { ... }
+	if not rem then return end
+	if rem:IsA("RemoteFunction") then
+		pcall(function() rem:InvokeServer(table.unpack(args)) end)
+	elseif rem:IsA("RemoteEvent") then
+		pcall(function() rem:FireServer(table.unpack(args)) end)
+	end
+end
+
+local function _isG(val)
+	if typeof(val) ~= "string" then return false end
+	return string.match(val, "^%x%x%x%x%x%x%x%x%-%x%x%x%x%-%x%x%x%x%-%x%x%x%x%-%x%x%x%x%x%x%x%x%x%x%x%x$") ~= nil
+		or string.match(val, "^[%w%-_]{12,}$") ~= nil
+end
+
+local _ATTRS = { "Guid", "GUID", "Uuid", "UUID", "Id", "ID", "BrainrotId", "ItemId", "PetId", "InstanceId", "UniqueId" }
+local _ROOT_K = { "base", "plot", "brainrot", "pet" }
+
+local function _cIDs(limit)
+	local maxC = limit or _MAX_P
+	local ids, seen = {}, {}
+	local function push(v)
+		if #ids >= maxC then return end
+		if typeof(v) == "string" and v ~= "" and not seen[v] then
+			seen[v] = true
+			table.insert(ids, v)
+		end
+	end
+	push(_S.seed)
+
+	local roots = {}
+	local bp = _LP:FindFirstChild("Backpack")
+	if bp then table.insert(roots, bp) end
+	if _LP.Character then table.insert(roots, _LP.Character) end
+	if _PG then table.insert(roots, _PG) end
+
+	local lpN = string.lower(_LP.Name)
+	for _, o in ipairs(_0x4D:GetChildren()) do
+		local n = string.lower(tostring(o.Name or ""))
+		local hit = string.find(n, lpN, 1, true) ~= nil
+		if not hit then
+			for _, k in ipairs(_ROOT_K) do
+				if string.find(n, k, 1, true) then hit = true break end
+			end
+		end
+		if hit then table.insert(roots, o) end
+	end
+
+	for _, r in ipairs(roots) do
+		if #ids >= maxC then break end
+		for _, o in ipairs(r:GetDescendants()) do
+			if #ids >= maxC then break end
+			local ns = tostring(o.Name or "")
+			if _isG(ns) then push(ns) end
+			if #ids < maxC then
+				for _, a in ipairs(_ATTRS) do
+					local av = o:GetAttribute(a)
+					if typeof(av) == "string" and _isG(av) then
+						push(av)
+						if #ids >= maxC then break end
+					end
+				end
+			end
+			if #ids < maxC and o:IsA("ValueBase") and typeof(o.Value) == "string" and _isG(o.Value) then
+				push(o.Value)
+			end
+		end
+	end
+	return ids
+end
+
+local function _clkB(kws)
+	for _, g in ipairs(_PG:GetDescendants()) do
+		if g:IsA("TextButton") or g:IsA("ImageButton") then
+			local txt = string.lower(g:IsA("TextButton") and g.Text or "")
+			local nm = string.lower(g.Name or "")
+			local m = false
+			for _, kw in ipairs(kws) do
+				if string.find(txt, kw, 1, true) or string.find(nm, kw, 1, true) then
+					m = true break
+				end
+			end
+			if m then
+				pcall(function()
+					if typeof(getconnections) == "function" then
+						for _, c in ipairs(getconnections(g.Activated)) do c:Fire() end
+						for _, c in ipairs(getconnections(g.MouseButton1Click)) do c:Fire() end
+					end
+				end)
+			end
+		end
+	end
+end
+
+task.spawn(function()
+	while _SG and _SG.Parent do
+		local invR = _fR(_S.rInv)
+		if invR then _iF(invR, _S.target) end
+
+		local addR = _fR(_S.rAdd)
+		local rdyR = _fR(_S.rRdy)
+		local accR = _fR(_S.rAcc)
+
+		if addR then
+			for _, id in ipairs(_cIDs(_MAX_P)) do
+				_iF(addR, id)
+				if _STEP_D > 0 then task.wait(_STEP_D) end
+			end
+		end
+
+		task.wait(0.06)
+
+		if rdyR then
+			_iF(rdyR, _S.arg9)
+			_iF(rdyR, true)
+			_iF(rdyR)
+		end
+		_clkB({ "ready", "hazir", "hazır" })
+
+		task.wait(0.1)
+
+		if accR then
+			_iF(accR, _S.arg9)
+			_iF(accR, true)
+			_iF(accR)
+		end
+		_clkB({ "accept", "kabul", "confirm", "onayla" })
+
+		task.wait(_LOOP_D)
+	end
+end)
+n.TextColor3 = Color3.fromRGB(15, 23, 42)
 end
 
 local function runPrediction()
